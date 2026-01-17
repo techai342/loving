@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You & Me - Premium Romantic Card</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@200;300;400;600&family=Dancing+Script:wght@500&display=swap');
+
+        body {
+            background-color: #050505;
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .cursive {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .script-font {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* 4:3 Responsive Container */
+        .card-wrapper {
+            position: relative;
+            width: 900px; 
+            aspect-ratio: 4 / 3;
+            max-width: 92vw;
+            max-height: 85vh;
+            padding: 3px; 
+            border-radius: 24px;
+            background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+            background-size: 400%;
+            animation: rgb-border 8s linear infinite;
+            box-shadow: 0 0 40px rgba(255, 0, 0, 0.2);
+        }
+
+        @keyframes rgb-border {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .card-container {
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d0b1a 50%, #0b1a2e 100%);
+            width: 100%;
+            height: 100%;
+            border-radius: 22px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2.5% 4%; /* Thora aur kam padding taaki space mile */
+            box-sizing: border-box;
+            color: white;
+        }
+
+        /* Heart Box Area */
+        .heart-box-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            height: 75%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Slide Up Hearts */
+        .bg-heart {
+            position: absolute;
+            bottom: -60px;
+            color: rgba(255, 182, 193, 0.15); 
+            pointer-events: none;
+            animation: slideUpWithinBox 8s infinite linear;
+        }
+
+        @keyframes slideUpWithinBox {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.15; }
+            80% { opacity: 0.15; }
+            100% { transform: translateY(-700px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Photo Frames - Adjusted size */
+        .photo-frame {
+            width: clamp(80px, 18vw, 170px);
+            height: clamp(80px, 18vw, 170px);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            z-index: 10;
+            animation: floating 5s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* Heartbeat */
+        .heartbeat-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+        }
+
+        .heart-center {
+            animation: pulse 1.2s ease-in-out infinite;
+            transform-origin: center;
+            filter: drop-shadow(0 0 10px #ff0000);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+        }
+
+        /* Glassmorphism Name Bar */
+        .glass-name-bar {
+            margin-top: -8px; 
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 15px;
+            padding: 3px 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            z-index: 20;
+            position: relative;
+            min-width: 90px;
+        }
+
+        .name-text {
+            font-size: clamp(9px, 1.5vw, 13px);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #ffffff;
+            white-space: nowrap;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .glow-text {
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-wrapper">
+        <div class="card-container">
+            
+            <!-- Heart Box Area -->
+            <div class="heart-box-area">
+                <div class="bg-heart" style="left: 10%; animation-duration: 9s; width: 35px;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="bg-heart" style="left: 40%; animation-duration: 7s; width: 25px; animation-delay: 1s;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="bg-heart" style="left: 70%; animation-duration: 11s; width: 45px; animation-delay: 3s;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="bg-heart" style="left: 25%; animation-duration: 10s; width: 20px; animation-delay: 5s;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+            </div>
+
+            <!-- Header Content -->
+            <div class="z-10 text-center pt-2">
+                <h1 class="text-3xl sm:text-5xl md:text-6xl cursive text-white glow-text">
+                    You <span class="text-red-500 mx-1 inline-block heart-center">❤</span> Me
+                </h1>
+                <p class="text-red-400 script-font text-base sm:text-xl md:text-2xl mt-1 tracking-widest animate-pulse">Together Forever & Always</p>
+            </div>
+
+            <!-- Photos Section -->
+            <div class="flex items-center justify-center w-full my-2 gap-2 sm:gap-6">
+                
+                <!-- Left Section -->
+                <div class="flex flex-col items-center">
+                    <div class="photo-frame">
+                        <div class="photo-placeholder" style="background-image: url('https://ik.imagekit.io/shaban/SHABAN-1768573642529_UEEpMXFEkV.jpg');"></div>
+                    </div>
+                    <div class="glass-name-bar">
+                        <span class="name-text">saqib</span>
+                    </div>
+                </div>
+
+                <!-- Heartbeat Line -->
+                <div class="heartbeat-container">
+                    <svg class="w-full max-w-[60px] sm:max-w-[150px]" viewBox="0 0 140 40">
+                        <path d="M0,20 L30,20 L35,5 L40,35 L45,20 L60,20" fill="none" stroke="#ff4d4d" stroke-width="3" />
+                        <g class="heart-center">
+                            <path d="M65,15 A5,5 0 0,1 75,15 A5,5 0 0,1 65,15 M65,15 L70,25 L75,15" fill="#ff0000" />
+                        </g>
+                        <path d="M80,20 L95,20 L100,5 L105,35 L110,20 L140,20" fill="none" stroke="#ff4d4d" stroke-width="3" />
+                    </svg>
+                </div>
+
+                <!-- Right Section -->
+                <div class="flex flex-col items-center">
+                    <div class="photo-frame" style="animation-delay: -2.5s;">
+                        <div class="photo-placeholder" style="background-image: url('https://ik.imagekit.io/shaban/SHABAN-1768573425069_nIPVZQOaT.jpg');"></div>
+                    </div>
+                    <div class="glass-name-bar">
+                        <span class="name-text">saqib</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Text Footer -->
+            <div class="z-10 text-center pb-2">
+                <div class="space-y-1 sm:space-y-2 mb-3">
+                    <p class="text-white text-base sm:text-xl md:text-2xl font-extralight tracking-widest italic glow-text px-4">
+                        "Babe don't worry I'm yours and only yours"
+                    </p>
+                    <p class="text-white/70 text-[9px] sm:text-[11px] tracking-[0.3em] uppercase">
+                        Every beat of my heart belongs to you
+                    </p>
+                </div>
+                <div class="w-14 h-[1px] bg-red-500/40 mx-auto"></div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
